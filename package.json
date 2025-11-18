@@ -1,0 +1,43 @@
+{
+  "name": "digital-chit-fund-app",
+  "version": "1.0.0",
+  "description": "A comprehensive Digital Chit Fund Management Application",
+  "main": "server/index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "build": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "start:prod": "NODE_ENV=production npm start",
+    "install-server": "cd server && npm install",
+    "install-client": "cd client && npm install",
+    "install-all": "npm run install-server && npm run install-client",
+    "clean": "rm -rf node_modules server/node_modules client/node_modules",
+    "test": "npm run test:server && npm run test:client",
+    "test:server": "cd server && npm test",
+    "test:client": "cd client && npm test",
+    "test:coverage": "npm run test:server && npm run test:client",
+    "lint": "npm run lint:server && npm run lint:client",
+    "lint:server": "cd server && npm run lint",
+    "lint:client": "cd client && npm run lint",
+    "format": "npm run format:server && npm run format:client",
+    "format:server": "cd server && npm run format",
+    "format:client": "cd client && npm run format",
+    "setup": "npm install-all && echo 'Setup complete! Run npm run dev to start the application.'",
+    "health-check": "curl -f http://localhost:5000/api/health || echo 'Backend not running'",
+    "docker:build": "docker build -t chit-fund-app .",
+    "docker:run": "docker run -p 3000:3000 -p 5000:5000 --env-file server/.env chit-fund-app"
+  },
+  "keywords": [
+    "chit-fund",
+    "savings",
+    "community-banking",
+    "financial-app"
+  ],
+  "author": "MiniMax Agent",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
